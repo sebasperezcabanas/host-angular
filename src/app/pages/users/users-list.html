@@ -1,0 +1,19 @@
+<h2>Usuarios</h2>
+
+<div class="actions">
+  <a routerLink="/create" class="btn-create">Agregar Nuevo Usuario</a>
+</div>
+
+@if (loading()) {
+<div class="loading">Cargando usuarios...</div>
+} @else if (error()) {
+<div class="error">Error al cargar usuarios</div>
+} @else {
+<ul>
+  @for (user of users(); track user._id) {
+  <li>
+    <strong>{{ user.name }}</strong> – {{ user.email }}
+  </li>
+  }
+</ul>
+}
